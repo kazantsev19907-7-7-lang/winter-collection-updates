@@ -11,3 +11,4 @@ Signed updates for the Winter Collection Minecraft launcher.
 
 - **Рабочие выпуски:** пока нет.
 - **Тест:** [qa-updater-1](https://github.com/kazantsev19907-7-7-lang/winter-collection-updates/releases/tag/qa-updater-1) — проверка скачивания подписанного патча. Не версия сборки.
+- **Лаунчер:** [launcher-preview-1](https://github.com/kazantsev19907-7-7-lang/winter-collection-updates/releases/tag/launcher-preview-1) — отдельный EXE для установленной сборки. Номер сборки не меняет.
