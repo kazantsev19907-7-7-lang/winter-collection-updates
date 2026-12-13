@@ -1,6 +1,7 @@
 {
-  "version": 6,
-  "sha256": "f0ac1cf30eca0b8d44e3022a6ee964dfbaaf3870f144cae869318cac6981e252",
-  "size": 47802171,
-  "parts": 3
+  "version": 7,
+  "sha256": "db55aadc99215e3a445fee79b51a9180cf45c39f26f6f446f5e6a53163c4a7bd",
+  "size": 47805529,
+  "parts": 3,
+  "github_asset": "WinterCollection-v7.exe"
 }
