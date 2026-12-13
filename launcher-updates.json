@@ -1,1 +1,15 @@
-{"schema":1,"files":{}}
+{
+  "schema": 1,
+  "files": {
+    "mods/winterportraits-1.0.jar": {
+      "sha256": "ae6de283a0477387efd6a7de73eda9c5e79c84f97896fa73bd38d528547fd62b",
+      "size": 2167020,
+      "release": "v1.1.2-panorama"
+    },
+    "resourcepacks/Winter-GUI.zip": {
+      "sha256": "0ff8f9f407917483d8647c32807970b5dad4092c2390cb480c145aefcbbf8940",
+      "size": 6991880,
+      "release": "v1.1.2-panorama"
+    }
+  }
+}
