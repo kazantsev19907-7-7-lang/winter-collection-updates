@@ -20,6 +20,16 @@
       "sha256": "874e9ce003787eec8bbc45e0fa3e3aac9908f3271c6008ae02411b55f2ffde1d",
       "size": 157299,
       "release": "pack-v1"
+    },
+    "mods/wintervisualcompat.jar": {
+      "sha256": "b2db63d8a52a7eeb52c1b7474016846b9499abc6dc5acf4b86b6b47b6a75d8a6",
+      "size": 10088,
+      "release": "v1.1.4-visual"
+    },
+    "mods/winterendreward.jar": {
+      "sha256": "4582c0f01816a5bac23001cb560a2969db900b4c6028196fc04c8df8d49c5257",
+      "size": 4882,
+      "release": "v1.1.5-end-reward"
     }
   },
   "emotes_pack": {
