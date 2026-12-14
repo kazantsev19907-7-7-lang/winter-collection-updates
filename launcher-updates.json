@@ -12,9 +12,9 @@
       "release": "pack-v1"
     },
     "mods/winterportraits-1.0.jar": {
-      "sha256": "02105ca4018bf504f00cf08e995f9e217b59d53cfef3ad6633ce483281df815f",
-      "size": 12085295,
-      "release": "v1.1.3-panorama"
+      "sha256": "088d880dfece0c3198e5cfc639afed62ca33cab8d3aa78564940b5237ded2948",
+      "size": 12085078,
+      "release": "pack-v1"
     }
   }
 }
