@@ -16,5 +16,10 @@
       "size": 12084831,
       "release": "pack-v1"
     }
+  },
+  "emotes_pack": {
+    "sha256": "42357243e094fa4ec7d4345b472b4810be94f4f13f8912fa15f110ee3072309b",
+    "size": 58239082,
+    "release": "pack-v1"
   }
 }
