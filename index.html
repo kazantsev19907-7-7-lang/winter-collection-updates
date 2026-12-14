@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#122d26">
+  <title>Зимняя почта · Зимняя сборка Minecraft</title>
+  <meta name="description" content="Загляни в ящик зимней почты. Там письмо от ребят из зимней сборки Minecraft.">
+  <link rel="icon" type="image/png" href="./winter-tree.png">
+  <link rel="preload" href="./snowpost.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./paper16.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="./post-office.css">
+  <script>
+    document.documentElement.classList.add('js','loading');
+    /* Keep a broken script or slow decorative asset from trapping the visitor. */
+    setTimeout(()=>{
+      document.documentElement.classList.remove('loading');
+      const shell=document.getElementById('shell');
+      if(shell) shell.inert=false;
+      if(!window.postReady) document.documentElement.classList.remove('js');
+    },2200);
+  </script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="flake" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square"><path d="M16 3v26M5 9.5l22 13M5 22.5l22-13M12 5l4 4 4-4M12 27l4-4 4 4M5 14l5-1-2-5m19 10-5 1 2 5M8 24l2-5-5-1m19-10-2 5 5 1"/></g></symbol>
+    <symbol id="env" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M2 5.5h20v14H2zM2 6l10 8L22 6M2 19l7-7m13 7-7-7"/></g></symbol>
+    <symbol id="snd" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 8c2.4 2.2 2.4 5.8 0 8m3-11c4.2 4 4.2 10 0 14"/></g></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></g></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M4 4h16v13H9l-5 4V4zM8 10h2m4 0h2" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M5 10a8 8 0 1 1 1 8m-1-8V4m0 6h6" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </svg>
+  <div id="shell">
+    <header class="wrapper wrap">
+      <div class="brand">
+        <img class="brand-mark-pack" width="40" height="40" alt="" src="./winter-tree.png">
+        <div>ЗИМНЯЯ СБОРКА<small>Мир для своих</small></div>
+      </div>
+      <span class="nav-cut" aria-hidden="true"></span>
+      <button id="sound" class="sound requires-js" type="button" aria-pressed="true" aria-label="Звук включён. Выключить звук">
+        <svg aria-hidden="true"><use id="soundIcon" href="#snd"/></svg><span id="soundText">Звук: вкл</span>
+      </button>
+    </header>
+
+    <main id="stage" class="stage wrap" data-state="closed" aria-label="Приглашение на Зимнюю сборку">
+      <div class="land" aria-hidden="true"><canvas id="valley"></canvas></div>
+      <div class="postal-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <header class="stage-note requires-js">
+        <p><svg aria-hidden="true"><use href="#env"/></svg> ТЕБЕ ПИСЬМО</p>
+        <h1>Зимняя<br><span>почта</span></h1>
+        <span class="stage-location">У северной заставы</span>
+      </header>
+      <div class="snowfall requires-js" aria-hidden="true"></div>
+      <div class="scene3d requires-js" aria-hidden="true">
+        <canvas id="postbox"></canvas><i id="mailExit"></i>
+      </div>
+      <button class="hit requires-js" type="button" id="open" aria-controls="letter" aria-expanded="false">
+        <span class="hit-text"><svg aria-hidden="true"><use href="#env"/></svg><span>Открыть письмо</span></span>
+      </button>
+      <div class="prop-board requires-js" id="props">
+        <button class="prop lantern" id="lantern" aria-label="Осмотреть фонарь" aria-controls="worldHint" aria-pressed="false" type="button" title="Осмотреть фонарь">
+          <svg viewBox="0 0 55 80" aria-hidden="true" shape-rendering="crispEdges">
+            <path fill="#38516b" opacity=".34" d="M1 73h7v-2h10v-2h15v1h9v2h9v2h4v1H44v2H16v-1H4v-1H1Z"/>
+            <path fill="#97b1bb" d="M4 72h5v-2h5v-3h10v1h8v3h6v1h5v2h-7v2h-9v2H16v-1h-6v-2H4Z"/>
+            <path fill="#c6d9d8" d="M6 72h4v-2h5v-3h7v1h8v3h8v2H26v2H14v-1H6Z"/>
+            <path fill="#5c3d2c" d="M16 9h12v64H16z"/>
+            <path fill="#9d6841" d="M16 11h7v61h-7z"/>
+            <path fill="#c3915d" d="M16 12h2v53h-2zm3 8h1v19h-1zm2 23h1v8h-1z"/>
+            <path fill="#734529" d="M21 15h1v13h-1zm-2 34h1v15h-1zm2-12h2v4h-2z"/>
+            <path fill="#3c3540" opacity=".42" d="M16 59h12v13H16z"/>
+            <path fill="#5b3e2e" d="M11 8h24v5H11zm15 4h16v6H26zm1 8h3v-2h3v-2h4v3h-3v2h-3v3h-4z"/>
+            <path fill="#ad7345" d="M12 9h22v2H12zm16 4h13v2H28z"/>
+            <path fill="#a2bcc5" d="M10 6h4V4h7v1h12v2h5v4h-4v-1H23v1h-8v1h-2v-2h-3z"/>
+            <path fill="#e0e9df" d="M10 6h4V4h7v1h12v2h5v2h-7v1h-5V8h-8v2h-4V9h-4z"/>
+            <path fill="#d0a063" d="M20 14h2v2h-2zm17 1h2v2h-2z"/>
+            <path fill="#503d30" d="M38 17h3v11h-3z"/>
+            <path fill="#a18053" d="M34 23h11v5H34z"/>
+            <path fill="#392f26" d="M32 27h14v4h4v19H29V31h3z"/>
+            <path class="lamp-lit" fill="#efb761" d="M32 32h15v14H32z"/>
+            <path class="lamp-lit" fill="#ffe5a0" d="M34 33h11v10H34z"/>
+            <path fill="#5c4630" d="M38 31h3v15h-3zm-7 15h17v4H31z"/>
+            <path fill="#a18053" d="M31 48h17v3H31zm1-18h15v2H32z"/>
+            <path fill="#91aebc" d="M7 72h7v-3h5v1h5v2h8v-1h7v3h-4v1h-9v1H15v-1H7Z"/>
+            <path fill="#e5eee4" d="M6 71h5v-2h3v-2h5v2h2v2h4v2h6v-1h5v1h-3v1H20v-1h-6v-1H6Z"/>
+            <path fill="#a5bec7" d="M0 75h4v1H0zm43 0h5v1h-5z"/>
+          </svg>
+        </button>
+        <button class="prop track trail-control" id="track" aria-label="Осмотреть следы крипера до дома" aria-controls="worldHint" aria-pressed="false" type="button" title="Осмотреть следы крипера">
+          <svg aria-hidden="true" preserveAspectRatio="none"><path class="trail-hit"/></svg>
+        </button>
+        <p id="worldHint" class="world-hint" role="status" hidden></p>
+      </div>
+      <p class="screen-reader" id="announcement" role="status"></p>
+
+      <div class="fold-flight" id="foldFlight" aria-hidden="true" hidden>
+        <div class="fold-mount">
+          <div class="fold-part a">
+            <i class="fold-face"></i>
+            <i class="fold-face backing"></i>
+          </div>
+          <div class="fold-part b"><i class="fold-face"></i><i class="fold-face backing"></i></div>
+          <div class="fold-part c">
+            <i class="fold-face"></i>
+            <i class="fold-face backing"><span class="fold-seal"><svg aria-hidden="true"><use href="#flake"/></svg></span></i>
+          </div>
+        </div>
+      </div>
+      <div class="reader" id="reader">
+        <article class="sheet" id="letter" hidden aria-labelledby="heading">
+          <span class="sheet-fibres" aria-hidden="true"></span><svg class="margin-sketch" viewBox="0 0 124 86" aria-hidden="true" shape-rendering="crispEdges"><g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M25 67h68m-53-4V44h35v19H40zm-8-19 25-24 25 24H32zm43 1 11-1 12 11-1 9H75m-24 0V51h10v13m5-16h5v7h-5m-32-14 3 1 7-6 7 1 6-5 5 2 4-2 9 10"/><path d="M69 31V19h7v19m-4-22h7m-3-4h8m-4 44h7m-7 4h13M11 70l12-2m74 1 14 2m-87-6V52m-7 4 7-12 9 12m-12-5 3-10 5 10m79 11V39m-9 13 9-16 10 16m-7 5 9 6m-15-6-8 6M16 28v8m-4-4h8m87-12v8m-4-4h8"/><path d="m52 74 9-3m-14 5-7 2m-11 0-5 2" stroke-dasharray="3 2"/></g></svg><svg class="sheet-sticker winter-stamp" viewBox="0 0 60 72" shape-rendering="crispEdges" aria-hidden="true">
+<defs><mask id="perfs"><rect width="60" height="72" fill="white"/><circle cx="0" cy="4" r="2.2"/><circle cx="0" cy="12" r="2.2"/><circle cx="0" cy="20" r="2.2"/><circle cx="0" cy="28" r="2.2"/><circle cx="0" cy="36" r="2.2"/><circle cx="0" cy="44" r="2.2"/><circle cx="0" cy="52" r="2.2"/><circle cx="0" cy="60" r="2.2"/><circle cx="0" cy="68" r="2.2"/><circle cx="60" cy="4" r="2.2"/><circle cx="60" cy="12" r="2.2"/><circle cx="60" cy="20" r="2.2"/><circle cx="60" cy="28" r="2.2"/><circle cx="60" cy="36" r="2.2"/><circle cx="60" cy="44" r="2.2"/><circle cx="60" cy="52" r="2.2"/><circle cx="60" cy="60" r="2.2"/><circle cx="60" cy="68" r="2.2"/><circle cx="4" cy="0" r="2.2"/><circle cx="12" cy="0" r="2.2"/><circle cx="20" cy="0" r="2.2"/><circle cx="28" cy="0" r="2.2"/><circle cx="36" cy="0" r="2.2"/><circle cx="44" cy="0" r="2.2"/><circle cx="52" cy="0" r="2.2"/><circle cx="4" cy="72" r="2.2"/><circle cx="12" cy="72" r="2.2"/><circle cx="20" cy="72" r="2.2"/><circle cx="28" cy="72" r="2.2"/><circle cx="36" cy="72" r="2.2"/><circle cx="44" cy="72" r="2.2"/><circle cx="52" cy="72" r="2.2"/></mask></defs><g mask="url(#perfs)"><rect width="60" height="72" fill="#bda77e"/><rect x="1" y="1" width="58" height="70" fill="#e5d4a5"/><path fill="#32564e" d="M5 5h50v62H5z"/><path fill="none" stroke="#8ca695" d="M8 8h44v56H8z"/>
+<path fill="#e6cc92" d="M39 13h6v1h-3v2h-2v4h1v2h4v2h-6v-2h-2v-6h2z"/><path fill="#819b91" d="m8 40 13-15 9 10 9-13 13 16v17H8z"/><path fill="#d4d2ae" d="m14 33 7-8 6 7-5-3-2 3-1-1zm19-4 6-7 8 10-6-4-2 2-2-2z"/><path fill="#234b43" d="M8 46h4v-4h3v-9h2v8h2v4h3v5h23v-5h3v-8h2v7h3v10H8z"/><path fill="#dbba82" d="M22 48V38h14v10z"/><path fill="#934e3c" d="m18 38 10-9 12 8-3 2-9-6-8 7z"/><path fill="#f5dfab" d="m18 37 10-10 13 10-3 1-10-7-8 7z"/><path fill="#865439" d="M24 41h3v3h-3zm5-1h4v8h-4z"/><path fill="#e4d2a8" d="M8 48h13v-2h4v2h12v-2h5v2h9v5H8z"/><path fill="#e6d0a2" d="M12 56h3v1h-2v4h2v1h-3zm3 1h1v4h-1zm5-1h1v6h-1zm-1 1h1v1h-1zm16 2h13v1H35z"/></g></svg><svg class="postmark-lines" viewBox="0 0 112 56" aria-hidden="true" shape-rendering="crispEdges"><path fill="none" stroke="currentColor" stroke-width="1.4" d="M2 12c12-7 23 7 36 0s24 7 37 0M2 20c12-7 23 7 36 0s24 7 37 0M2 28c12-7 23 7 36 0s24 7 37 0M2 36c12-7 23 7 36 0s24 7 37 0M83 11h20l7 7v19l-7 7H83l-7-7V18z"/><path fill="none" stroke="currentColor" stroke-width="1.5" d="M93 16v22m-9-17 18 12m0-12L84 33"/></svg><p class="meta">СЕВЕРНАЯ ЗАСТАВА <span aria-hidden="true">/</span> <b>ЛИЧНО В РУКИ</b></p>
+          <h2 class="pixel-title" id="heading" tabindex="-1" aria-label="Зимняя сборка"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="7" viewBox="0 0 35 7" fill="currentColor" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM3 1h1v1h-1zM4 1h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM9 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM9 6h1v1h-1zM10 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM12 6h1v1h-1zM13 6h1v1h-1zM15 6h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM21 5h1v1h-1zM22 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM25 5h1v1h-1zM26 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM33 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM31 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM31 5h1v1h-1zM32 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1z"/></svg><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="35" height="7" viewBox="0 0 35 7" fill="currentColor" shape-rendering="crispEdges"><path d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM1 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM0 3h1v1h-1zM1 3h1v1h-1zM0 4h1v1h-1zM1 4h1v1h-1zM0 5h1v1h-1zM1 5h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM10 0h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM16 2h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM12 4h1v1h-1zM13 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM15 5h1v1h-1zM16 5h1v1h-1zM13 6h1v1h-1zM14 6h1v1h-1zM15 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM18 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM18 3h1v1h-1zM19 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM18 5h1v1h-1zM19 5h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM24 1h1v1h-1zM25 1h1v1h-1zM27 1h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM27 4h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM27 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM30 1h1v1h-1zM31 1h1v1h-1zM33 1h1v1h-1zM34 1h1v1h-1zM30 2h1v1h-1zM31 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM30 3h1v1h-1zM31 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM30 4h1v1h-1zM31 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM30 5h1v1h-1zM31 5h1v1h-1zM33 5h1v1h-1zM34 5h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1z"/></svg></h2>
+          <p class="letter-copy"><strong>Залетай к нам в Minecraft!</strong> У печки есть свободное место. Днём пойдём на рыбалку, вечером достроим дом. А кровать в Незер на этот раз не берём.</p>
+          <div class="letter-resources">
+            <h2>Как присоединиться</h2>
+            <div class="links" id="inviteLinks">
+              <a id="discord" class="link alt" href="https://discord.gg/PRkf5dcu4" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#chat"/></svg>В Discord</a>
+              <a id="pack" class="link" hidden><svg aria-hidden="true"><use href="#down"/></svg>Скачать лаунчер</a>
+              <span id="packSoon" class="link pending"><svg aria-hidden="true"><use href="#down"/></svg>Сборка скоро</span>
+            </div>
+            <p class="help" id="linksStatus">Заходи в наш Discord. Ссылку на сборку добавим сюда, когда она будет готова.</p>
+          </div>
+          <div class="letter-notes">
+            <p class="game-note"><kbd>Z</kbd> открывает книгу квестов в игре.</p>
+            <p class="ps"><strong>P. S.</strong> Ёлку у спавна не рубить! Дрова лежат рядом.</p>
+          </div>
+          <div class="letter-end">
+            <span>До&nbsp;встречи в&nbsp;снегу!</span>
+            <button class="replay requires-js" type="button" id="again" hidden><svg aria-hidden="true"><use href="#restart"/></svg>Убрать письмо</button>
+          </div>
+          <noscript><p class="noscript-note">Включи JavaScript, если хочешь открыть ящик со звуком.</p></noscript>
+        </article>
+      </div>
+    </main>
+    <footer class="wrap footer">
+      <span class="route"><i aria-hidden="true"></i> Из заснеженной долины</span>
+      <span class="tech">Minecraft 1.21.1 <i>·</i> NeoForge</span>
+    </footer>
+  </div>
+  <div class="loader requires-js" id="loader" role="status" aria-hidden="true">
+    <div class="load-card">
+      <img src="./winter-tree.png" width="46" height="46" alt="">
+      <p>Зимняя почта</p>
+      <span class="load-label">Готовим письмо…</span>
+      <div class="bar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>/* Ссылки меняются здесь. Оставьте "" до раздачи архива/создания приглашения.
+   Для личного предварительного просмотра также работают #pack=...&discord=... . */
+const CONFIG = Object.freeze({pack:"https://github.com/kazantsev19907-7-7-lang/winter-collection-updates/releases/download/pack-v1/WinterCollection-v7.exe",discord:"https://discord.gg/PRkf5dcu4"});
+const $=id=>document.getElementById(id);
+const hashParams=new URLSearchParams(location.hash.slice(1));
+function validURL(text,type){
+ if(!text)return '';try{let u=new URL(text);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.'))return '';
+ if(type==='discord'&&!((u.hostname==='discord.gg'&&/^\/[a-z0-9_-]+\/?$/i.test(u.pathname))||(['discord.com','www.discord.com','discordapp.com'].includes(u.hostname)&&/^\/invite\/[a-z0-9_-]+\/?$/i.test(u.pathname))))return '';
+ return u.href;}catch{return ''}
+}
+const urls={};
+for(const key of ['pack','discord']){
+ const value=validURL(CONFIG[key],key)||validURL(hashParams.get(key),key);
+ urls[key]=value;
+ if(!value)continue;
+ const link=$(key);
+ link.href=value;
+ link.target='_blank';
+ link.rel='noopener noreferrer';
+ link.hidden=false;
+}
+if(urls.pack){
+ $('packSoon').hidden=true;
+ const note=$('linksStatus');
+ note.setAttribute('aria-live','polite');
+ note.textContent='Windows · Открой лаунчер, нажми «Играть» и выбери папку.';
+}
+let sound=true, busy=false, ac=null, master=null, generation=0, propState='';
+const sounding=new Set();
+const stage=$('stage'), openBtn=$('open'), letter=$('letter'), replay=$('again');
+const reader=$('reader'), flight=$('foldFlight'), anchor=$('mailExit');
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+const reduce=()=>motion.matches;
+const DUR=Object.freeze({load:990,loadReduced:280,open:670,unfold:990});
+let openJob=0,unfoldJob=0;
+function hush(){
+  generation++; // Снять отложенный звон, даже если декодер ещё работает.
+  if(!master||!ac)return;
+  const now=ac.currentTime;
+  master.gain.cancelScheduledValues(now);
+  master.gain.setTargetAtTime(0,now,.008);
+  for(const node of sounding)try{node.stop(now+.035)}catch{}
+}
+function soundUI(){
+  $('soundIcon').setAttribute('href',sound?'#snd':'#mute');
+  $('soundText').textContent='Звук: '+(sound?'вкл':'выкл');
+  $('sound').setAttribute('aria-pressed',String(sound));
+  $('sound').setAttribute('aria-label',sound?'Звук включён. Выключить звук':'Звук выключен. Включить звук');
+}
+$('sound').addEventListener('click',()=>{sound=!sound;if(!sound)hush();soundUI()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hush()});
+
+/* Оригинальный звон: три удара, с тихим хвостом. Загрузка файла без автозапуска. */
+let bellData=null, bellBuffer=null;
+function prepareBells(){
+  if(!bellData){
+    bellData=fetch('./santa-sleigh.mp3')
+      .then(response=>{if(!response.ok)throw Error('audio');return response.arrayBuffer()})
+      .catch(()=>{bellData=null;return null});
+  }
+  return bellData;
+}
+if(window.fetch)prepareBells();
+
+function jingle(){
+  if(!sound||document.hidden||!window.fetch)return;
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!ac){ac=new AC();master=ac.createGain();master.connect(ac.destination)}
+    const current=generation,latest=performance.now()+240;
+    // Запрос разблокировки аудио синхронно внутри клика, в том числе на iOS.
+    const ready=ac.state==='running'?Promise.resolve():ac.resume();
+    if(!bellBuffer){
+      bellBuffer=prepareBells().then(data=>{
+        if(!data)throw Error('audio');
+        return new Promise((ok,fail)=>ac.decodeAudioData(data.slice(0),ok,fail));
+      }).catch(()=>{bellBuffer=null;return null});
+    }
+    Promise.all([ready,bellBuffer]).then(([,buffer])=>{
+      if(!buffer||!sound||document.hidden||generation!==current||performance.now()>latest)return;
+      const t=ac.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(1.24,t);
+      const node=ac.createBufferSource();
+      node.buffer=buffer;node.connect(master);
+      node.onended=()=>{sounding.delete(node);node.disconnect()};
+      node.start(t+.008);sounding.add(node);
+    }).catch(()=>{});
+  }catch{ /* Ошибка звука никогда не мешает открытию письма. */ }
+}
+
+function alignRestingText(){
+  if(letter.hidden)return;
+  const p=letter.querySelector('.letter-copy');
+  letter.style.setProperty('--paper-left','0px');
+  letter.style.setProperty('--paper-top','0px');
+  const box=p.getBoundingClientRect(),dpr=window.devicePixelRatio||1;
+  letter.style.setProperty('--paper-left',(Math.round(box.left*dpr)/dpr-box.left).toFixed(3)+'px');
+  letter.style.setProperty('--paper-top',(Math.round(box.top*dpr)/dpr-box.top).toFixed(3)+'px');
+}
+/* The animated sheet is a paper-only double. A stable, native text article
+   is measured first, then revealed without transform, zoom or rasterisation. */
+function positionPaper(){
+  const frame=stage.getBoundingClientRect(),mouth=anchor.getBoundingClientRect(),paper=letter.getBoundingClientRect();
+  const x=paper.left-frame.left-stage.clientLeft,y=paper.top-frame.top-stage.clientTop;
+  const dx=mouth.left+mouth.width/2-paper.left-paper.width/2;
+  const dy=mouth.top+mouth.height/2-paper.top-paper.height/2;
+  const pairs={'--to-x':x,'--to-y':y,'--mail-w':paper.width,'--mail-h':paper.height,
+    '--from-x':dx,'--from-y':dy,'--rise-x':dx*.72,'--rise-y':dy-Math.min(55,frame.height*.08),
+    '--drift-x':dx*.30,'--drift-y':Math.min(dy*.27,-15)};
+  for(const [name,value] of Object.entries(pairs))flight.style.setProperty(name,value.toFixed(2)+'px');
+  /* Undo the 30° horizontal and 14.7° vertical foreshortening. Each
+     folded leaf is exactly one third of the unfolded sheet. */
+  const sx=(mouth.width||88)/(paper.width*Math.cos(Math.PI/6));
+  const sy=(mouth.height||45)*3/(paper.height*Math.cos(14.7*Math.PI/180));
+  flight.style.setProperty('--sx',Math.max(.025,Math.min(.55,sx)).toFixed(5));
+  flight.style.setProperty('--sy',Math.max(.025,Math.min(.55,sy)).toFixed(5));
+  flight.style.setProperty('--seal-y',Math.max(.26,Math.min(1.7,sx/sy)).toFixed(4));
+  flight.style.setProperty('--mid-y',Math.max(.28,Math.min(.82,.58*paper.width/paper.height)).toFixed(5));
+}
+function prepareSheet(){
+  letter.inert=true;letter.setAttribute('aria-hidden','true');
+  letter.hidden=false;replay.hidden=false;reader.scrollTop=0;alignRestingText();
+}
+function showLetter(){
+  if(!busy)return;
+  clearTimeout(openJob);clearTimeout(unfoldJob);
+  if(letter.hidden)prepareSheet();
+  busy=false;openBtn.hidden=true;openBtn.disabled=false;
+  openBtn.setAttribute('aria-expanded','true');
+  $('announcement').textContent='';stage.dataset.state='reveal';flight.hidden=true;
+  letter.inert=false;letter.removeAttribute('aria-hidden');alignRestingText();
+  reader.scrollTop=0;
+  $('heading').focus({preventScroll:true});
+  const head=$('heading').getBoundingClientRect();
+  if(head.bottom>document.documentElement.clientHeight||head.top<0)$('heading').scrollIntoView({block:'nearest'});
+}
+function unfoldLetter(){
+  if(!busy)return;
+  if(reduce()){showLetter();return}
+  stage.style.setProperty('--fold-duration',DUR.unfold+'ms');
+  stage.dataset.state='unfolding';window.winterBox?.release();
+  prepareSheet();positionPaper();flight.hidden=false;
+  unfoldJob=setTimeout(showLetter,DUR.unfold+110);
+}
+flight.addEventListener('animationend',e=>{
+  if(e.target===flight&&e.animationName==='fold-dissolve'&&stage.dataset.state==='unfolding')showLetter();
+});
+let resizeFrame=0;
+function checkPaper(){
+  cancelAnimationFrame(resizeFrame);
+  resizeFrame=requestAnimationFrame(()=>{
+    if(letter.hidden)return;
+    alignRestingText();
+    if(stage.dataset.state==='unfolding')positionPaper();
+  });
+}
+window.addEventListener('resize',checkPaper,{passive:true});
+document.fonts?.ready.then(checkPaper);
+motion.addEventListener?.('change',()=>{if(reduce()&&busy)showLetter()});
+function run(){
+  if(busy||stage.dataset.state!=='closed')return;
+  if(propState)setProp(propState);
+  busy=true;generation++;openBtn.disabled=true;
+  stage.dataset.state='opening';
+  stage.querySelector('.stage-note').setAttribute('aria-hidden','true');
+  $('announcement').textContent='Ящик открывается…';jingle();
+  if(reduce()||!window.winterBox){showLetter();return}
+  openJob=setTimeout(unfoldLetter,DUR.open);
+  window.winterBox.open(DUR.open);
+}
+function closeLetter(){
+  if(busy||stage.dataset.state!=='reveal')return;
+  hush();reader.scrollTop=0;flight.hidden=true;
+  letter.inert=true;letter.setAttribute('aria-hidden','true');letter.hidden=true;replay.hidden=true;
+  stage.querySelector('.stage-note').removeAttribute('aria-hidden');
+  stage.dataset.state='closed';openBtn.hidden=false;openBtn.disabled=false;
+  openBtn.setAttribute('aria-expanded','false');
+  window.winterBox?.reset();
+  openBtn.focus({preventScroll:true});
+  const btn=openBtn.querySelector('.hit-text'),b=btn.getBoundingClientRect();
+  if(b.bottom>innerHeight||b.top<0)btn.scrollIntoView({block:'nearest'});
+}
+function setProp(key){
+  propState=propState===key?'':key;
+  const hint=$('worldHint');hint.hidden=!propState;
+  hint.textContent=propState==='lantern'?'Фонарь оставили для тех, кто заходит «на пять минут» и играет до утра.':
+    propState==='track'?'Следы ведут прямо к двери. Похоже, крипер тоже ждал письмо.':'';
+  $('lantern').setAttribute('aria-pressed',String(propState==='lantern'));
+  $('track').setAttribute('aria-pressed',String(propState==='track'));
+}
+$('lantern').addEventListener('click',()=>setProp('lantern'));
+$('track').addEventListener('click',()=>setProp('track'));
+stage.addEventListener('click',e=>{if(propState&&!e.target.closest('.prop'))setProp(propState)});
+openBtn.addEventListener('click',run);
+replay.addEventListener('click',closeLetter);
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(busy){hush();showLetter();return}
+  if(stage.dataset.state==='reveal')closeLetter();else if(propState)setProp(propState);
+});
+
+const flakes=document.querySelector('.snowfall');
+for(let i=0;i<38;i++){
+  const flake=document.createElement('i');
+  flake.style.cssText='--x:'+((i*71)%99)+'%;--t:'+(12+(i*11)%15)+'s;--d:-'+((i*2.7)%20).toFixed(2)+'s;--drift:'+((i%5)*8-16)+'px';
+  flakes.append(flake);
+}
+window.postReady=true;
+$('shell').inert=true;$('loader').setAttribute('aria-hidden','false');
+setTimeout(()=>{
+  document.documentElement.classList.remove('loading');
+  $('loader').setAttribute('aria-hidden','true');$('shell').inert=false;
+},reduce()?DUR.loadReduced:DUR.load);
+</script>
+  <script src="./valley.js"></script>
+  <script src="./mailbox.js"></script>
+</body>
+</html>

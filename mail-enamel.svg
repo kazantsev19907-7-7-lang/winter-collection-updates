@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="936" height="336" viewBox="0 0 156 56">
+  <defs>
+    <linearGradient id="red" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#903e33"/><stop offset=".18" stop-color="#bc513e"/>
+      <stop offset=".65" stop-color="#a54133"/><stop offset="1" stop-color="#7c342d"/>
+    </linearGradient>
+    <linearGradient id="brass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#ffdc99"/><stop offset=".54" stop-color="#eab775"/><stop offset="1" stop-color="#c7874c"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#red)" d="M0 0h156v56H0z"/>
+  <g fill="#e97350" opacity=".58">
+    <path d="M4 13h8v1H4zm9 2h3v1h-3zm16 4h6v1h-6zm55-3h10v1H84zm29 17h4v1h-4zm-10 10h8v1h-8zm34-13h8v1h-8zM7 39h4v1H7zm115 6h9v1h-9zm-1-24h4v1h-4z"/>
+    <path d="M4 48h147v1H4z"/>
+  </g>
+  <path fill="#64352f" d="M0 52h156v4H0zM1 0h3v52H1zm147 0h5v52h-5z"/>
+  <path fill="#d36a49" d="M4 0h2v51H4zm143 0h1v51h-1zm6 0h1v52h-1zM0 51h156v1H0z"/>
+  <path fill="#eeb27c" d="M7 27h2v2H7zm0 17h2v2H7zm132-6h2v2h-2zm1-16h2v2h-2z"/>
+  <path fill="#663326" d="M15 22h90v24H15z"/>
+  <path fill="#935b32" d="M15 21h90v23H15z"/>
+  <path fill="url(#brass)" d="M16 21h88v21H16z"/>
+  <path fill="#ffe1a0" d="M16 21h87v1H16zm0 0h1v20h-1z"/>
+  <path fill="#82532d" d="M20 30h2v3h-2zm78 0h2v3h-2z"/>
+  <path fill="#fff1bc" d="M20 29h2v1h-2zm78 0h2v1h-2z"/>
+  <path fill="#473227" transform="translate(27 25) scale(2.23 1.85)" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM4 1h1v1h-1zM0 2h1v1h-1zM4 2h1v1h-1zM0 3h1v1h-1zM4 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM4 6h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM6 2h1v1h-1zM10 2h1v1h-1zM6 3h1v1h-1zM10 3h1v1h-1zM6 4h1v1h-1zM10 4h1v1h-1zM6 5h1v1h-1zM10 5h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1zM12 0h1v1h-1zM16 0h1v1h-1zM12 1h1v1h-1zM16 1h1v1h-1zM12 2h1v1h-1zM16 2h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 5h1v1h-1zM16 6h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM20 1h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 5h1v1h-1zM20 6h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM24 1h1v1h-1zM28 1h1v1h-1zM24 2h1v1h-1zM28 2h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM24 4h1v1h-1zM28 4h1v1h-1zM24 5h1v1h-1zM28 5h1v1h-1zM24 6h1v1h-1zM28 6h1v1h-1z"/>
+</svg>
