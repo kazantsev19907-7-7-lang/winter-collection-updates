@@ -27,9 +27,9 @@
       "release": "v1.1.4-visual"
     },
     "mods/winterendreward.jar": {
-      "sha256": "4582c0f01816a5bac23001cb560a2969db900b4c6028196fc04c8df8d49c5257",
-      "size": 4882,
-      "release": "v1.1.5-end-reward"
+      "sha256": "d3a870af28d801930eba792321a15664268a0e57e04b7c166f6a03765de778db",
+      "size": 4623,
+      "release": "v1.1.6-end-reward-fix"
     }
   },
   "emotes_pack": {
