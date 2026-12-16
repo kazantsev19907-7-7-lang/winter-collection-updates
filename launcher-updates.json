@@ -30,6 +30,11 @@
       "sha256": "d3a870af28d801930eba792321a15664268a0e57e04b7c166f6a03765de778db",
       "size": 4623,
       "release": "v1.1.6-end-reward-fix"
+    },
+    "mods/etched-5.1.0.jar": {
+      "sha256": "6f6e5035c4df4e61607567a189d7b8a9dd827fdb4175beb4d22dc921620cfe4a",
+      "size": 635454,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
