@@ -35,6 +35,21 @@
       "sha256": "6f6e5035c4df4e61607567a189d7b8a9dd827fdb4175beb4d22dc921620cfe4a",
       "size": 635454,
       "release": "v1.1.7-etched-pose"
+    },
+    "mods/jackpot-1.0.9.jar": {
+      "sha256": "02533e3e1b6ff87b8dda01a03248f3f8bbfe3ac75409c530f614d6ebec658667",
+      "size": 1520882,
+      "release": "v1.1.7-etched-pose"
+    },
+    "mods/winterquestfirst-1.0.0.jar": {
+      "sha256": "2de2c011955c019c5bd25102c682d37d7b20fff6aef28b88f8ad5577f3ec0987",
+      "size": 2224126,
+      "release": "v1.1.7-etched-pose"
+    },
+    "resourcepacks/Fresh-Animations-Player-Extension-1.1.zip": {
+      "sha256": "57d723ee8978ec6abf1580459a23f003fe8cacd768d741826444e8a339dac33a",
+      "size": 112978,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
