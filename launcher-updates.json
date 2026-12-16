@@ -12,9 +12,9 @@
       "release": "pack-v1"
     },
     "mods/winterportraits-1.0.jar": {
-      "sha256": "5b0b941d271761cb6dc4807dceab118bbdcae31047844ff9c68cbba993efe03b",
-      "size": 12084831,
-      "release": "pack-v1"
+      "sha256": "65e47a021c3ae7cc75f22d99e00f90bde9a5a1602b5a1770d31bd60955ca066b",
+      "size": 12087335,
+      "release": "v1.1.7-etched-pose"
     },
     "mods/Reactions-neoforge-0.9.2+1.21.1.jar": {
       "sha256": "874e9ce003787eec8bbc45e0fa3e3aac9908f3271c6008ae02411b55f2ffde1d",
