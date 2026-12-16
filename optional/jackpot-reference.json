@@ -1,0 +1,14 @@
+{
+  "id": "jackpot",
+  "version": "1.0.9",
+  "side": [
+    "client",
+    "server"
+  ],
+  "enabled": false,
+  "download": "https://cdn.modrinth.com/data/2iZthmI0/versions/cvD3b8ff/jackpot-1.0.9.jar",
+  "source": "https://modrinth.com/mod/jackpot/version/cvD3b8ff",
+  "size": 1520882,
+  "sha256": "02533e3e1b6ff87b8dda01a03248f3f8bbfe3ac75409c530f614d6ebec658667",
+  "sha512": "d26e5e127cb3d0f0809ff2ff94fcbc29ee8acf70227bd175f8796f8cb67ea4f82aa4e75c18c58740219966597c8afed739129c7f5f2bbb46fb328a8f9033f945"
+}
