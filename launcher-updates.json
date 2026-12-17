@@ -50,6 +50,131 @@
       "sha256": "57d723ee8978ec6abf1580459a23f003fe8cacd768d741826444e8a339dac33a",
       "size": 112978,
       "release": "v1.1.7-etched-pose"
+    },
+    "mods/grapplemod-neoforge-1.21.1-1.21.1-v13.jar": {
+      "sha256": "1b57bc991aeda608f4cc8b7cfcf5bf5e5140186ee11cc88f4d6e82bfb9a0b37a",
+      "size": 591093,
+      "release": "v1.1.7-etched-pose"
+    },
+    "moonlight-global-datapacks/Winter-Starcatcher-Prices.zip": {
+      "sha256": "7d536decb1d63e375daec266c59b0b30c00457b1bf1e9133954ab73575ebb3c4",
+      "size": 521,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/arts_workshop.snbt": {
+      "sha256": "4668c4969a7ab94d9e33ce7201ccf7bca382fde5c7114913037f13ab8177bde8",
+      "size": 6277,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/expedition.snbt": {
+      "sha256": "33f69e38509bbb5c67b46340aeabdcbea82c393dbfe85194f23ed954c8f3468f",
+      "size": 29528,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/furniture_workshop.snbt": {
+      "sha256": "91e43e321f4ddc03819c0b78b08df566f0c789b24348449fac11c28f7586ed10",
+      "size": 6431,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/games_corner.snbt": {
+      "sha256": "c8cb8f90f69dc719548741f074bd51970076413f35bfb6a9c976bb52a63420b8",
+      "size": 3835,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/grappling.snbt": {
+      "sha256": "369d3f0ee795902cc5a3bfb4f0a0b8601c3b87f922866d7007d2d3dc61055cf3",
+      "size": 8739,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/scarablight.snbt": {
+      "sha256": "f47a8c1b7fd97573e66a98c178a941073044695b203c9051cc5e7d1c8818cf27",
+      "size": 9145,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/stable_trails.snbt": {
+      "sha256": "d4732710253ff8f9fd434a634ec1c2577a170d94eb20a317cf3ca790901189c4",
+      "size": 3788,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/star_full.snbt": {
+      "sha256": "5c63dc586f1bdb3c5d0deba0e24ea8b84c6aee6e8b884285e6186b6cc095ba58",
+      "size": 61783,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/vanilla.snbt": {
+      "sha256": "e9f6078c8738f0d6abf6c2278c230ab8682d49813f8d30648f1cf1428dbca1ac",
+      "size": 53961,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/winter_baths.snbt": {
+      "sha256": "899eed9d5e0288834a1614043be634b6099fb88b927abb81fcf366390460d31b",
+      "size": 33591,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/winter_secrets.snbt": {
+      "sha256": "aeef0be612428b0e11cd0d4622f817eab12b576e550cbdddb1ea860725d93d12",
+      "size": 9562,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/lang/en_us.snbt": {
+      "sha256": "e406bf329098a70fc1768ae8b9c06508ef8ba8ddb382a67fbac50ef5ec28f9e1",
+      "size": 182865,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/lang/ru_ru.snbt": {
+      "sha256": "454234009ba7d9513920e3eacb18c1deb113e8e29b8ad5f463b901ea23de97cd",
+      "size": 240899,
+      "release": "v1.1.7-etched-pose"
+    },
+    "mods/winterstarterguide-1.0.0.jar": {
+      "sha256": "f585e57b992e1459b173221deef933e0e749e7cf63dd801b54c546d59ae603b3",
+      "size": 142820,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapter_groups.snbt": {
+      "sha256": "739539b4146abfddb28d18027abc040e62af3634552c3c8092d021545f0c08fe",
+      "size": 28,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/data.snbt": {
+      "sha256": "da622ca734abfafad6d72fa9e3918c36ef79286408ab888257c2d6e35bde8999",
+      "size": 776,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/alchemy_workshop.snbt": {
+      "sha256": "4783dba53fe09be27db5871c48d0ae03098f4ef7b228d8c7be08fa6d3d8a82ae",
+      "size": 6597,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/drinks_cellar.snbt": {
+      "sha256": "4b25dad2aaa1d9297b8b29738d3858f581bf06cd85582d036492e61a679ab796",
+      "size": 26635,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/farmers.snbt": {
+      "sha256": "00ba47e2f943358d3416d387160a0486683d0024319815d8f2d5399148dce0a7",
+      "size": 52675,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/fieldnotes.snbt": {
+      "sha256": "11797720a283a7196baf8e57cb7eebd24363e9dbf4b8b0ba6b29096bdb7bacfc",
+      "size": 6172,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/photography.snbt": {
+      "sha256": "095a005581b856aaed639dcf5e2f127ce2b50f545a059ea24e0f551e739998d3",
+      "size": 10318,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/village.snbt": {
+      "sha256": "3bb28ec76589dd7569747988c91f041e0d0870f45b6adc50d14b284bc63db331",
+      "size": 24204,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/ftbquests/quests/chapters/world_cuisines.snbt": {
+      "sha256": "632ac73ab9388cc372de0639ca209532d84c023801dd5e3a0d7443d2868be7b3",
+      "size": 46205,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
