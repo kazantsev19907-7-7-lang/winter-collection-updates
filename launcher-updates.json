@@ -52,8 +52,8 @@
       "release": "v1.1.7-etched-pose"
     },
     "mods/grapplemod-neoforge-1.21.1-1.21.1-v13.jar": {
-      "sha256": "1b57bc991aeda608f4cc8b7cfcf5bf5e5140186ee11cc88f4d6e82bfb9a0b37a",
-      "size": 591093,
+      "sha256": "5e7faeed780097b7274d80c440d6f7ab3f3625abadfdaca239c6a1a2ce9577d7",
+      "size": 586339,
       "release": "v1.1.7-etched-pose"
     },
     "moonlight-global-datapacks/Winter-Starcatcher-Prices.zip": {
@@ -184,6 +184,26 @@
     "mods/wintertimer.jar": {
       "sha256": "0560e8a171752551b7681207aa8a9196d6a0275bd73314070c4d99df8b1ecca7",
       "size": 2304,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/presencefootsteps/userconfig.json": {
+      "sha256": "421a83405fbbe161bdba6e3adcafea7704417da4d8aac7c5cacabad742ad06bb",
+      "size": 427,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/cristellib/betterjungletemples/structure_placement_config.json5": {
+      "sha256": "04cbbf5aeacf51d6c79d4911120d15edb794af45b1d6fab0848e53d973ecdc6d",
+      "size": 129,
+      "release": "v1.1.7-etched-pose"
+    },
+    "moonlight-global-datapacks/Winter-Grappling-Dragon-Head.zip": {
+      "sha256": "549232cc3ffd9f3b434a2a48dce04428879460b359b91846dea5759075dacdcc",
+      "size": 539,
+      "release": "v1.1.7-etched-pose"
+    },
+    "moonlight-global-datapacks/Winter-Grappling-Netherite-Scrap.zip": {
+      "sha256": "57ab42de44a31d05971056be3c1a994d0164eb1fb2fb60ee8374dbb3e720eefa",
+      "size": 553,
       "release": "v1.1.7-etched-pose"
     }
   },
