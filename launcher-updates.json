@@ -175,6 +175,16 @@
       "sha256": "632ac73ab9388cc372de0639ca209532d84c023801dd5e3a0d7443d2868be7b3",
       "size": 46205,
       "release": "v1.1.7-etched-pose"
+    },
+    "mods/letsdo-furniture-neoforge-1.1.11.jar": {
+      "sha256": "a0fe29279052239babd54bedb1b1356123837e451fd8a34187293379863dde0b",
+      "size": 4096125,
+      "release": "v1.1.7-etched-pose"
+    },
+    "mods/wintertimer.jar": {
+      "sha256": "0560e8a171752551b7681207aa8a9196d6a0275bd73314070c4d99df8b1ecca7",
+      "size": 2304,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
