@@ -1,0 +1,44 @@
+name: Publish 2026-12-18 release assets
+on:
+  push:
+    branches: [release/recipe-guard-1218]
+    paths: [.github/workflows/release-recipe-guard-1218.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify the two assets
+        run: |
+          set -euo pipefail
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/kazantsev19907-7-7-lang/winter-collection-updates/5194fc1d1a37e3bd2093ed3b4fada8de1f8a009a/patches/WinterCollection-Hotfix-2026-12-18.zip' -o hotfix.zip
+          curl --retry 2 -fsSL 'https://github.com/kazantsev19907-7-7-lang/winter-collection-updates/releases/download/v1.1.7-etched-pose/e9f6078c8738f0d6abf6c2278c230ab8682d49813f8d30648f1cf1428dbca1ac.bin' -o vanilla.snbt
+          sha256sum --check <<'HASHES'
+          30e060895a881f5c0f5059132c821099cfded6f967e0547332c0c8a9995097de  hotfix.zip
+          e9f6078c8738f0d6abf6c2278c230ab8682d49813f8d30648f1cf1428dbca1ac  vanilla.snbt
+          HASHES
+          python3 - <<'PY'
+          import hashlib, base64, re, zipfile
+          from pathlib import Path
+          with zipfile.ZipFile('hotfix.zip') as archive:
+              script = archive.read('Install-Winter-Hotfix.ps1')
+          guard = base64.b64decode(re.search(rb"\$payload = '([A-Za-z0-9+/=]+)'", script)[1], validate=True)
+          baseline = Path('vanilla.snbt').read_bytes()
+          old = ['consume_items: false','id: "535B66881DE58EA8"','item: { components: { "minecraft:custom_model_data": 286198 }, count: 1, id: "minecraft:written_book" }','match_components: "fuzzy"','type: "item"']
+          new = ['advancement: "winterstarterguide:craft_starter_guide"','criterion: "crafted"','icon: { components: { "minecraft:custom_model_data": 286198, "minecraft:enchantment_glint_override": 0b }, id: "minecraft:written_book" }','id: "535B66881DE58EA8"','type: "advancement"']
+          def encode(lines): return '\r\n'.join('\t'*4+l for l in lines).encode('ascii')
+          assert baseline.count(encode(old)) == 1
+          quest = baseline.replace(encode(old), encode(new), 1)
+          for data, digest, size in [(guard,'0f5de15b791ca85f455555251b2227bf85eab159c923e6c66d1fa207f869e496',2729),(quest,'7bb03498c25df20fe158f865fd4b73ae9899b5d835fecf05b47529b236d68797',54030)]:
+              assert len(data)==size and hashlib.sha256(data).hexdigest()==digest
+              Path(digest+'.bin').write_bytes(data)
+          PY
+      - name: Create the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create v1.1.11-recipe-hotfix --repo kazantsev19907-7-7-lang/winter-collection-updates --target 5194fc1d1a37e3bd2093ed3b4fada8de1f8a009a --prerelease --latest=false
+          --title 'Зимняя сборка: исправление книги рецептов и квеста'
+          --notes 'Клиентский фикс вылета в книге рецептов и условия квеста «Книга новичка». Сервер и миры не обновляются.'
+          0f5de15b791ca85f455555251b2227bf85eab159c923e6c66d1fa207f869e496.bin 7bb03498c25df20fe158f865fd4b73ae9899b5d835fecf05b47529b236d68797.bin
