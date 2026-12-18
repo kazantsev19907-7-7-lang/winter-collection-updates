@@ -47,9 +47,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "mods/winterquestfirst-1.0.0.jar": {
-      "sha256": "2de2c011955c019c5bd25102c682d37d7b20fff6aef28b88f8ad5577f3ec0987",
-      "size": 2224126,
-      "release": "v1.1.7-etched-pose"
+      "sha256": "f8d2eb243d2224e645407e21ff7bd31b7d6511f7ad404b9f76e0819ace13f90b",
+      "size": 2231485,
+      "release": "v1.1.17-client-interactions"
     },
     "resourcepacks/Fresh-Animations-Player-Extension-1.1.zip": {
       "sha256": "57d723ee8978ec6abf1580459a23f003fe8cacd768d741826444e8a339dac33a",
@@ -255,6 +255,21 @@
       "sha256": "b2bd7c2346cd4ad1f4b9d16de274772a9c1ea0a01975de58ffb1114c295366b8",
       "size": 112,
       "release": "v1.1.7-etched-pose"
+    },
+    "config/MouseTweaks.cfg": {
+      "sha256": "11ba09a6771da982f9bdc906cb50b803804ab4d627566c85fc5ce9a7c4a72d68",
+      "size": 135,
+      "release": "v1.1.17-client-interactions"
+    },
+    "mods/winteratlasepoch-1.0.0.jar": {
+      "sha256": "e7212de644ac90940e30db11f8ab27069a1a8feec7d0364fb48fd173cd73d994",
+      "size": 6080,
+      "release": "v1.1.17-client-interactions"
+    },
+    "mods/wintercameraarrival-1.0.2.jar": {
+      "sha256": "00ad6c890ef50ec1a83a7ff9dc9406c308894d2a73864470af481322ef3e0bf1",
+      "size": 2554,
+      "release": "v1.1.17-client-interactions"
     }
   },
   "emotes_pack": {
