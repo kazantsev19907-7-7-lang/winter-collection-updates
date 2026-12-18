@@ -1,0 +1,49 @@
+name: Publish Atlas Map client hotfix
+on:
+  push:
+    branches: [release/atlas-map-1218]
+    paths: [.github/workflows/release-atlas-map-1218.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Patch the exact upstream archive and verify the single change
+        run: |
+          set -euo pipefail
+          curl --retry 2 -fsSL 'https://github.com/byMr712/AtlasMapExtended-MinecraftMod/releases/download/v1.1.1/AtlasMapExtended-NeoForge-1.21.1-v1.1.2.jar' -o original.jar
+          printf '%s  %s\n' b9c52b827bf994257b030c0d46519531b4f92b28b5ee18596a898d7042e2bb7d original.jar | sha256sum --check
+          python3 - <<'PY'
+          import json, zipfile
+          name='atlasmapextended.client.mixins.json'
+          mixin='MapItemSavedDataAccessor'
+          with zipfile.ZipFile('original.jar') as old, zipfile.ZipFile('patched.jar','w') as new:
+              assert old.testzip() is None
+              assert 'org/webtrade/atlasmapextended/mixin/client/MapItemSavedDataAccessor.class' in old.namelist()
+              assert not any(n.upper().startswith('META-INF/') and n.upper().endswith(('.SF','.RSA','.DSA')) for n in old.namelist())
+              for item in old.infolist():
+                  data=old.read(item)
+                  if item.filename==name:
+                      cfg=json.loads(data)
+                      assert mixin not in cfg['client'] and 'ClientPacketListenerMixin' in cfg['client']
+                      cfg['client'].append(mixin)
+                      data=(json.dumps(cfg,indent=2)+'\n').encode()
+                  new.writestr(item,data)
+              new.comment=old.comment
+          with zipfile.ZipFile('original.jar') as old, zipfile.ZipFile('patched.jar') as new:
+              assert old.namelist()==new.namelist() and new.testzip() is None
+              assert [n for n in old.namelist() if old.read(n)!=new.read(n)]==[name]
+              cfg=json.loads(new.read(name));cfg['client'].remove(mixin)
+              assert cfg==json.loads(old.read(name))
+          PY
+          digest="$(sha256sum patched.jar | cut -d' ' -f1)"
+          mv patched.jar "$digest.bin"
+      - name: Upload the checked asset as a prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create v1.1.12-atlas-map-hotfix --repo kazantsev19907-7-7-lang/winter-collection-updates --target ebefa124932627ab343f3868eecfd19dc430ea22 --prerelease --latest=false
+          --title 'Зимняя сборка: исправление вылета с картой алхимика'
+          --notes 'Клиентский Atlas Map Extended 1.1.2: зарегистрирован существующий аксессор данных карты. Мир, метки и настройки не изменены. Исходный мод: erkinpaw и Mr712, MIT; лицензия сохранена внутри JAR.'
+          *.bin
