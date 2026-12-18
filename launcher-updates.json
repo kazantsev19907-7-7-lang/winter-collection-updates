@@ -220,6 +220,11 @@
       "sha256": "5aca8557100ae0cffbdf95dc9a7cb2ae415c2a5ca98c05d60c3bb189f427dbc9",
       "size": 3259,
       "release": "v1.1.7-etched-pose"
+    },
+    "config/dynamic_fps.json": {
+      "sha256": "31dc243d95edbe7b07b9aa68d9e487ba3583e8e2199002f517f80a08c7ab8507",
+      "size": 143,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
