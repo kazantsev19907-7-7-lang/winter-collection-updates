@@ -107,9 +107,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/chapters/winter_secrets.snbt": {
-      "sha256": "aeef0be612428b0e11cd0d4622f817eab12b576e550cbdddb1ea860725d93d12",
-      "size": 9562,
-      "release": "v1.1.7-etched-pose"
+      "sha256": "61d847215dd57329040c9d7f3e93eba11e6c2a5ffb15e881b83db23b928d37e0",
+      "size": 6148,
+      "release": "v1.1.13-friends-hotfix"
     },
     "config/ftbquests/quests/lang/en_us.snbt": {
       "sha256": "e406bf329098a70fc1768ae8b9c06508ef8ba8ddb382a67fbac50ef5ec28f9e1",
