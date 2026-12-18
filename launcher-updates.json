@@ -97,9 +97,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/chapters/vanilla.snbt": {
-      "sha256": "e9f6078c8738f0d6abf6c2278c230ab8682d49813f8d30648f1cf1428dbca1ac",
-      "size": 53961,
-      "release": "v1.1.7-etched-pose"
+      "sha256": "7bb03498c25df20fe158f865fd4b73ae9899b5d835fecf05b47529b236d68797",
+      "size": 54030,
+      "release": "v1.1.11-recipe-hotfix"
     },
     "config/ftbquests/quests/chapters/winter_baths.snbt": {
       "sha256": "899eed9d5e0288834a1614043be634b6099fb88b927abb81fcf366390460d31b",
@@ -225,6 +225,11 @@
       "sha256": "31dc243d95edbe7b07b9aa68d9e487ba3583e8e2199002f517f80a08c7ab8507",
       "size": 143,
       "release": "v1.1.7-etched-pose"
+    },
+    "mods/winter-recipe-guard-1.0.0.jar": {
+      "sha256": "0f5de15b791ca85f455555251b2227bf85eab159c923e6c66d1fa207f869e496",
+      "size": 2729,
+      "release": "v1.1.11-recipe-hotfix"
     }
   },
   "emotes_pack": {
