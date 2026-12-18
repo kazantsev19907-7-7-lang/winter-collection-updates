@@ -1,7 +1,7 @@
 {
-  "version": 9,
-  "sha256": "df2af32f5dd58c0f5a9b83d20f2bfe8aefea016dd4e5fd48456408dc9607ab00",
-  "size": 47806859,
+  "version": 12,
+  "sha256": "867f2bac0db556448f004bd2467506092b5b0e9e81788769164f1eb2a6cac49b",
+  "size": 47807289,
   "parts": 3,
-  "github_asset": "WinterCollection-v9.exe"
+  "github_asset": "WinterCollection-v12.exe"
 }
