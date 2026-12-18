@@ -12,10 +12,12 @@ jobs:
       - name: Fetch and verify the current launcher base and approved overlay
         run: |
           set -euo pipefail
-          curl --retry 2 -fsSL 'https://github.com/undefined/releases/download/v1.1.3-panorama/c5d26faada568976ea1c2be0cff0583501c8c06cb7ece49d3c7bbc32c662d372.bin' -o base.zip
-          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/undefined/release/winter-gui-1219/ui/Winter-GUI-Style-Fix.b64' | base64 -d > overlay.zip
+          curl --retry 2 -fsSL 'https://github.com/kazantsev19907-7-7-lang/winter-collection-updates/releases/download/v1.1.3-panorama/c5d26faada568976ea1c2be0cff0583501c8c06cb7ece49d3c7bbc32c662d372.bin' -o base.zip
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/kazantsev19907-7-7-lang/winter-collection-updates/c9c6ec8ca78d8d6abcf4d0b318e4689965e3d5e9/ui/Winter-GUI-Style-Fix.b64' | base64 -d > overlay.zip
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/kazantsev19907-7-7-lang/winter-collection-updates/97c48f769f252ef3ae2b7c67ec3683c115730f8d/ui/Winter-GUI-Furnaces.b64' | base64 -d > furnaces.zip
+          printf '%s  %s\n' '2417d7fa07936d4c23651cfd269b79225a42893ebd41ea8411afd941393ade6e' furnaces.zip | sha256sum --check
           printf '%s  %s\n' c5d26faada568976ea1c2be0cff0583501c8c06cb7ece49d3c7bbc32c662d372 base.zip 1a65ff04ffeb52b50a569fab5a04cf385ba5e9946c465ee5892cff10ee0dc34d overlay.zip | sha256sum --check
-      - name: Merge only the 121 GUI textures and check all archived entries
+      - name: Merge only the 124 GUI textures and check all archived entries
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -24,9 +26,15 @@ jobs:
               assert a.testzip() is None and b.testzip() is None
               assert len(a.namelist()) == len(set(a.namelist())) and len(b.namelist()) == len(set(b.namelist()))
               fixes = {n:b.read(n) for n in b.namelist() if n!='pack.mcmeta'}
-              assert len(fixes)==121 and all(n.startswith('assets/') and '/gui/' in n and n.endswith('.png') for n in fixes)
+              with zipfile.ZipFile('furnaces.zip') as f:
+                  assert f.testzip() is None
+                  additions = {n:f.read(n) for n in f.namelist()}
+                  assert set(additions) == {f'assets/minecraft/textures/gui/container/{key}.png' for key in ('furnace','blast_furnace','smoker')}
+                  assert not set(additions) & set(fixes)
+                  fixes.update(additions)
+              assert len(fixes)==124 and all(n.startswith('assets/') and '/gui/' in n and n.endswith('.png') for n in fixes)
               assert 'assets/minecraft/textures/gui/container/brewing_stand.png' in fixes
-              assert sum(n in a.namelist() for n in fixes)==27
+              assert sum(n in a.namelist() for n in fixes)==30
               pack = 'Winter-GUI.zip'
               with zipfile.ZipFile(pack,'w',zipfile.ZIP_DEFLATED) as out:
                   for n in sorted(set(a.namelist())|set(fixes)):
@@ -48,7 +56,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >-
-          gh release create v1.1.15-approved-interfaces --repo undefined --target release/winter-gui-1219 --prerelease --latest=false
+          gh release create v1.1.15-approved-interfaces --repo kazantsev19907-7-7-lang/winter-collection-updates --target release/winter-gui-1219 --prerelease --latest=false
           --title 'Зимняя сборка: вернули стиль интерфейсов'
-          --notes '121 утверждённая текстура интерфейсов, включая зельеварку, сундуки, верстак, торговлю и модовые экраны. Остальное содержимое базового пакета сохранено. Перезапуск сервера не требуется.'
+          --notes '124 текстуры интерфейсов, включая зельеварку, сундуки, печь, коптильню, плавильную печь, верстак, торговлю и модовые экраны. Остальное содержимое базового пакета сохранено. Перезапуск сервера не требуется.'
           *.bin Winter-GUI.zip
