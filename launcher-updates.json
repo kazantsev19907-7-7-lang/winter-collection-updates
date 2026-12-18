@@ -2,9 +2,9 @@
   "schema": 1,
   "files": {
     "resourcepacks/Winter-GUI.zip": {
-      "sha256": "2a21091b21af53fd479b5ccb5766cd01c168f233fc6a6ce9d85f9754a332d31b",
-      "size": 11137930,
-      "release": "v1.1.15-approved-interfaces"
+      "sha256": "a83c0b1fec5c8947241edeb28681b492c828900a8bdc5d55babe899627a9af17",
+      "size": 11137899,
+      "release": "v1.1.16-quest-and-language"
     },
     "mods/wintercinema-1.1.2.jar": {
       "sha256": "76abb473f809691edfa32d90333bca8f341245ddbf870ec60a2ca1c80a6e9276",
@@ -107,9 +107,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/chapters/winter_secrets.snbt": {
-      "sha256": "61d847215dd57329040c9d7f3e93eba11e6c2a5ffb15e881b83db23b928d37e0",
-      "size": 6148,
-      "release": "v1.1.13-friends-hotfix"
+      "sha256": "8573912d821fb72484f29ff5b01722f25f129e92e549a4f05bebd6bdde1f2451",
+      "size": 8968,
+      "release": "v1.1.16-quest-and-language"
     },
     "config/ftbquests/quests/lang/en_us.snbt": {
       "sha256": "e406bf329098a70fc1768ae8b9c06508ef8ba8ddb382a67fbac50ef5ec28f9e1",
@@ -117,9 +117,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/lang/ru_ru.snbt": {
-      "sha256": "454234009ba7d9513920e3eacb18c1deb113e8e29b8ad5f463b901ea23de97cd",
-      "size": 240899,
-      "release": "v1.1.7-etched-pose"
+      "sha256": "20c426a2067184f3b6a90877ec86e1d7574906eb0736b087e32e1224d85249e1",
+      "size": 241558,
+      "release": "v1.1.16-quest-and-language"
     },
     "mods/winterstarterguide-1.0.0.jar": {
       "sha256": "f585e57b992e1459b173221deef933e0e749e7cf63dd801b54c546d59ae603b3",
@@ -235,6 +235,11 @@
       "sha256": "1b44893af327dd7eea7ae84ef6db695b5dc097d48d1a791801e500966d436cc9",
       "size": 974952,
       "release": "v1.1.12-atlas-map-hotfix"
+    },
+    "mods/SnowRealMagic-1.21.1-NeoForge-12.2.8.jar": {
+      "sha256": "3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6",
+      "size": 3916002,
+      "release": "v1.1.14-snow-slab-hotfix"
     }
   },
   "emotes_pack": {
