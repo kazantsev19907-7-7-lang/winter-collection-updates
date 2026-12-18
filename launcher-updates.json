@@ -56,11 +56,6 @@
       "size": 112978,
       "release": "v1.1.7-etched-pose"
     },
-    "mods/grapplemod-neoforge-1.21.1-1.21.1-v13.jar": {
-      "sha256": "5e7faeed780097b7274d80c440d6f7ab3f3625abadfdaca239c6a1a2ce9577d7",
-      "size": 586339,
-      "release": "v1.1.7-etched-pose"
-    },
     "moonlight-global-datapacks/Winter-Starcatcher-Prices.zip": {
       "sha256": "7d536decb1d63e375daec266c59b0b30c00457b1bf1e9133954ab73575ebb3c4",
       "size": 521,
@@ -84,11 +79,6 @@
     "config/ftbquests/quests/chapters/games_corner.snbt": {
       "sha256": "c8cb8f90f69dc719548741f074bd51970076413f35bfb6a9c976bb52a63420b8",
       "size": 3835,
-      "release": "v1.1.7-etched-pose"
-    },
-    "config/ftbquests/quests/chapters/grappling.snbt": {
-      "sha256": "369d3f0ee795902cc5a3bfb4f0a0b8601c3b87f922866d7007d2d3dc61055cf3",
-      "size": 8739,
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/chapters/scarablight.snbt": {
@@ -201,20 +191,35 @@
       "size": 129,
       "release": "v1.1.7-etched-pose"
     },
-    "moonlight-global-datapacks/Winter-Grappling-Dragon-Head.zip": {
-      "sha256": "549232cc3ffd9f3b434a2a48dce04428879460b359b91846dea5759075dacdcc",
-      "size": 539,
-      "release": "v1.1.7-etched-pose"
-    },
-    "moonlight-global-datapacks/Winter-Grappling-Netherite-Scrap.zip": {
-      "sha256": "57ab42de44a31d05971056be3c1a994d0164eb1fb2fb60ee8374dbb3e720eefa",
-      "size": 553,
-      "release": "v1.1.7-etched-pose"
-    },
     "config/winter-loading-video.zip": {
       "sha256": "309cad795636b8657cf8679762db9e2f82dd87cf59d3b752e435246ed335e864",
       "size": 179291787,
       "release": "v1.1.8-splash-72"
+    },
+    "mods/winter-ocean-trial-depth-1.0.0.jar": {
+      "sha256": "bef267f3548038c8247fcd3ea3ce444233a441b021a284b4d71a63d7b834895d",
+      "size": 5788,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/rusticdelight-common.toml": {
+      "sha256": "7064fc034170a616d3deab15f502a6e31ef13cd24b5ca949b35bfc31785986d1",
+      "size": 2726,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/veggiesdelight-common.toml": {
+      "sha256": "c0d602fef1dc48285d675f229a6bd0cdc4c501a03cee6bb91a549ca82ec75059",
+      "size": 2388,
+      "release": "v1.1.7-etched-pose"
+    },
+    "config/cristellib/mr_lukis_grandcapitals/structure_placement_config.json5": {
+      "sha256": "c08e81b66460d4279699e2f866eb203480fec904144eda9de539de758e646b0d",
+      "size": 143,
+      "release": "v1.1.7-etched-pose"
+    },
+    "mods/winter-spider-ground-1.0.1.jar": {
+      "sha256": "5aca8557100ae0cffbdf95dc9a7cb2ae415c2a5ca98c05d60c3bb189f427dbc9",
+      "size": 3259,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
