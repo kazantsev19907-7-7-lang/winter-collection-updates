@@ -192,9 +192,9 @@
       "release": "v1.1.7-etched-pose"
     },
     "config/winter-loading-video.zip": {
-      "sha256": "309cad795636b8657cf8679762db9e2f82dd87cf59d3b752e435246ed335e864",
-      "size": 179291787,
-      "release": "v1.1.8-splash-72"
+      "sha256": "3c74f2a5690d58d64cf1cc1165c569d51e00b250d26d6b38530ba0b4d1a851ff",
+      "size": 189206769,
+      "release": "v1.1.10-splash-shuffle"
     },
     "mods/winter-ocean-trial-depth-1.0.0.jar": {
       "sha256": "bef267f3548038c8247fcd3ea3ce444233a441b021a284b4d71a63d7b834895d",
