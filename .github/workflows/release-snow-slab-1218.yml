@@ -1,0 +1,25 @@
+name: Stage the official Snow Real Magic update
+on:
+  push:
+    branches: [release/snow-slab-1218]
+    paths: [.github/workflows/release-snow-slab-1218.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch and verify the author's NeoForge JAR
+        run: |
+          set -euo pipefail
+          curl --retry 2 -fsSL 'https://cdn.modrinth.com/data/iJNje1E8/versions/fPiIkYkt/SnowRealMagic-1.21.1-NeoForge-12.2.11.jar' -o '3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6.bin'
+          printf '%s  %s\n' '3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6' '3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6.bin' | sha256sum --check
+          unzip -tq '3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6.bin'
+      - name: Stage a checked release asset without changing the launcher
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create v1.1.14-snow-slab-hotfix --repo kazantsev19907-7-7-lang/winter-collection-updates --target release/snow-slab-1218 --prerelease --latest=false
+          --title 'Зимняя сборка: снег под полублоками'
+          --notes 'Официальный Snow! Real Magic! 12.2.11 для NeoForge 1.21.1 (Snownee, MIT). Исправляет появление нового снега под нижними полублоками и ступенями. Не изменяет сохранённые блоки; Shift-клик и посевы не входят.'
+          '3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6.bin'
