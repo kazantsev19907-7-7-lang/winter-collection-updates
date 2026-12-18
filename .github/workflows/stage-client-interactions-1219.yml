@@ -1,0 +1,75 @@
+name: Stage Winter client interactions
+on:
+  push:
+    branches:
+      - release/client-interactions-1219
+    paths:
+      - .github/workflows/stage-client-interactions-1219.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.1.17-client-interactions
+    steps:
+      - uses: actions/checkout@v4
+      - name: Assemble verified client-only payloads
+        run: |
+          set -euo pipefail
+          mkdir -p baseline dist readback
+          gh release download v1.1.7-etched-pose --repo "$GITHUB_REPOSITORY" --pattern '2de2c011955c019c5bd25102c682d37d7b20fff6aef28b88f8ad5577f3ec0987.bin' --dir baseline
+          echo '2de2c011955c019c5bd25102c682d37d7b20fff6aef28b88f8ad5577f3ec0987  baseline/2de2c011955c019c5bd25102c682d37d7b20fff6aef28b88f8ad5577f3ec0987.bin' | sha256sum -c
+          python - <<'PY'
+          import base64, copy, hashlib, io, json, pathlib, zipfile
+          p=pathlib.Path
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          def decoded(name,digest):
+              b=base64.b64decode((p('release-input')/name).read_text())
+              assert sha(b)==digest
+              return io.BytesIO(b)
+          allowed={"wintercameraarrival-1.0.2.jar":["00ad6c890ef50ec1a83a7ff9dc9406c308894d2a73864470af481322ef3e0bf1",2554],"winteratlasepoch-1.0.0.jar":["e7212de644ac90940e30db11f8ab27069a1a8feec7d0364fb48fd173cd73d994",6080],"MouseTweaks.cfg":["11ba09a6771da982f9bdc906cb50b803804ab4d627566c85fc5ce9a7c4a72d68",135]}
+          out=p('dist')
+          with zipfile.ZipFile(decoded('client-interactions-base.zip.b64','8011d53fc80612c17bddc9c61ea068142daad23fcf501fbbcca25bc0414da0fc')) as z:
+              assert set(z.namelist())==set(allowed) and z.testzip() is None
+              for n,(digest,size) in allowed.items():
+                  data=z.read(n); assert (sha(data),len(data))==(digest,size)
+                  (out/n).write_bytes(data)
+          original=next(p('baseline').glob('*.bin'))
+          expected_delta=set(["winterquestfirst.mixins.json","winterquestfirst/secrets/SecretRewards$Winner.class","winterquestfirst/secrets/SecretRewards$Winners.class","winterquestfirst/secrets/SecretRewards.class","winterquestfirst/mixin/SecretRewardIndicators.class","winterquestfirst/mixin/SecretRewardPanel.class","winterquestfirst/secrets/SecretRewardPolicy.class","winterquestfirst/secrets/SecretRewardView.class","winterquestfirst/mixin/SecretRewardLiveRefresh.class","winterquestfirst/mixin/SecretRewardScrollAccess.class"])
+          dest=out/'winterquestfirst-1.0.0.jar'
+          with zipfile.ZipFile(decoded('secret-reward-client-overlay.zip.b64','e0236d83da73c336755216837fc5af83dddbee5364611cb53b59113762db57e5')) as overlay, zipfile.ZipFile(original) as base:
+              assert set(overlay.namelist())==expected_delta and overlay.testzip() is None
+              modified={n:overlay.read(n) for n in overlay.namelist()}
+              with zipfile.ZipFile(dest,'w') as new:
+                  for zi in base.infolist():
+                      new.writestr(copy.copy(zi),modified.get(zi.filename,base.read(zi)))
+                  for n in modified:
+                      if n not in base.namelist():
+                          zi=zipfile.ZipInfo(n,date_time=(2026,12,19,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
+                          new.writestr(zi,modified[n])
+              with zipfile.ZipFile(dest) as new:
+                  assert new.testzip() is None and len(new.namelist())==117
+                  assert set(new.namelist())==set(base.namelist())|expected_delta
+                  assert all(new.read(n)==base.read(n) for n in set(base.namelist())-expected_delta)
+                  digests={n:sha(new.read(n)) for n in new.namelist()}
+                  assert sha(json.dumps(digests,sort_keys=True,separators=(',',':')).encode())=='404118df569bd1ee2a515a8703ccc02c29d557e313668403c620a4ac96940562'
+          plan={}
+          for source in sorted(out.iterdir()):
+              data=source.read_bytes(); digest=sha(data)
+              (out/(digest+'.bin')).write_bytes(data)
+              plan[source.name]={'sha256':digest,'size':len(data)}
+              print('ASSET',source.name,digest,len(data))
+          (out/'client-interactions-assets.json').write_text(json.dumps(plan,sort_keys=True)+'\n')
+          PY
+      - name: Publish prerelease and verify asset readback
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'v1.1.17 — Client interactions' --notes 'First-person arrival with camera fly-in retained, old atlas tile migration, vanilla right-button item distribution, and secret quest reward indicators. No server update is required.'
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir readback
+          test "$(find readback -name '*.bin' | wc -l)" -eq 4
+          for asset in readback/*.bin; do
+            echo "$(basename "$asset" .bin)  $asset" | sha256sum -c
+          done
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,tagName,url,assets --jq '{isPrerelease,tagName,url,assets:[.assets[]|{name,size,digest,url}]}'
