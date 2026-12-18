@@ -205,6 +205,11 @@
       "sha256": "57ab42de44a31d05971056be3c1a994d0164eb1fb2fb60ee8374dbb3e720eefa",
       "size": 553,
       "release": "v1.1.7-etched-pose"
+    },
+    "config/winter-loading-video.zip": {
+      "sha256": "309cad795636b8657cf8679762db9e2f82dd87cf59d3b752e435246ed335e864",
+      "size": 179291787,
+      "release": "v1.1.8-splash-72"
     }
   },
   "emotes_pack": {
