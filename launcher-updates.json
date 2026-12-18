@@ -230,6 +230,11 @@
       "sha256": "0f5de15b791ca85f455555251b2227bf85eab159c923e6c66d1fa207f869e496",
       "size": 2729,
       "release": "v1.1.11-recipe-hotfix"
+    },
+    "mods/AtlasMapExtended-NeoForge-1.21.1-v1.1.2.jar": {
+      "sha256": "1b44893af327dd7eea7ae84ef6db695b5dc097d48d1a791801e500966d436cc9",
+      "size": 974952,
+      "release": "v1.1.12-atlas-map-hotfix"
     }
   },
   "emotes_pack": {
