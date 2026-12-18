@@ -1,0 +1,94 @@
+name: Stage winter quest and localization assets
+on:
+  push:
+    branches:
+      - release/quest-language-1219
+    paths:
+      - .github/workflows/stage-quest-language-1219.yml
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.1.16-quest-and-language
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify the approved texture baseline
+        run: |
+          set -euo pipefail
+          mkdir -p baseline dist readback
+          gh release download v1.1.15-approved-interfaces --repo "$GITHUB_REPOSITORY" --pattern 'Winter-GUI.zip' --dir baseline
+          echo "2a21091b21af53fd479b5ccb5766cd01c168f233fc6a6ce9d85f9754a332d31b  baseline/Winter-GUI.zip" | sha256sum -c
+          base64 -d release-input/quest-language-r3.zip.b64 > baseline/quest-language-r3.zip
+          echo "c3ee99612039d45b3bafce89f8295dda27f804d0e78d045b6cd5e09b16dc9fc9  baseline/quest-language-r3.zip" | sha256sum -c
+      - name: Merge only reviewed localization keys into approved GUI
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import copy, hashlib, io, json, pathlib, re, zipfile
+
+          base=pathlib.Path('baseline')
+          dist=pathlib.Path('dist')
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          checks={
+              'locale.zip':'377e8763251ba01b8a4f73a823b330d030c28993a4e342160a30d25283ada95c',
+              'ru_ru.snbt':'20c426a2067184f3b6a90877ec86e1d7574906eb0736b087e32e1224d85249e1',
+              'winter_secrets.snbt':'8573912d821fb72484f29ff5b01722f25f129e92e549a4f05bebd6bdde1f2451',
+          }
+          paths={
+              'alchemia/ru_ru','quickskin/ru_ru','scarablight/ru_ru',
+              'selling_bin/ru_ru','sophisticatedinventoryinteractions/ru_ru',
+              'winterquestfirst/en_us','winterquestfirst/ru_ru',
+          }
+          allowed={'assets/'+p.replace('/','/lang/',1)+'.json' for p in paths}
+          with zipfile.ZipFile(base/'quest-language-r3.zip') as inp:
+              assert set(inp.namelist()) == set(checks) and inp.testzip() is None
+              for name,digest in checks.items():
+                  data=inp.read(name)
+                  assert sha(data)==digest,name
+                  if name.endswith('.snbt'):(dist/name).write_bytes(data)
+              with zipfile.ZipFile(io.BytesIO(inp.read('locale.zip'))) as op:
+                  assert set(op.namelist())==allowed|{'pack.mcmeta'} and op.testzip() is None
+                  overlay={name:json.loads(op.read(name)) for name in allowed}
+                  assert all(all(isinstance(v,str) for v in m.values()) for m in overlay.values())
+          for lang in ('ru_ru','en_us'):
+              msg=overlay[f'assets/winterquestfirst/lang/{lang}.json']
+              assert set(msg)=={'winterquestfirst.secret.won'}
+          with zipfile.ZipFile(base/'Winter-GUI.zip') as baseline:
+              names=baseline.namelist()
+              assert len(set(names))==len(names) and baseline.testzip() is None
+              def merge(name):
+                  before=json.loads(baseline.read(name)) if name in names else {}
+                  return json.dumps(before|overlay[name],ensure_ascii=False,indent=2).encode()+b'\n'
+              with zipfile.ZipFile(dist/'Winter-GUI.zip','w') as out:
+                  for e in baseline.infolist():
+                      out.writestr(copy.copy(e),merge(e.filename) if e.filename in allowed else baseline.read(e))
+                  for name in sorted(allowed-set(names)):
+                      info=zipfile.ZipInfo(name,date_time=(2026,12,19,0,0,0))
+                      info.compress_type=zipfile.ZIP_DEFLATED
+                      out.writestr(info,merge(name))
+              with zipfile.ZipFile(dist/'Winter-GUI.zip') as out:
+                  assert set(out.namelist())==set(names)|allowed and out.testzip() is None
+                  for name in set(names)-allowed: assert out.read(name)==baseline.read(name),name
+                  for name, updates in overlay.items():
+                      before=json.loads(baseline.read(name)) if name in names else {}
+                      assert json.loads(out.read(name))==before|updates,name
+          for name in ('Winter-GUI.zip','ru_ru.snbt','winter_secrets.snbt'):
+              data=(dist/name).read_bytes()
+              digest=sha(data)
+              (dist/(digest+'.bin')).write_bytes(data)
+              print(name,digest,len(data))
+          PY
+      - name: Publish prerelease without changing the launcher manifest
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "v1.1.16 — quest and language" --notes "Localization and quest interfaces for the Winter Collection. Server components are not part of this public prerelease."
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir readback
+          for asset in readback/*.bin; do
+            expected="$(basename "$asset" .bin)"
+            echo "$expected  $asset" | sha256sum -c
+          done
+          test "$(find readback -name '*.bin' | wc -l)" -eq 3
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isPrerelease,tagName,url,assets --jq '{isPrerelease,tagName,url,assets:[.assets[]|{name,size,digest,url}]}'
