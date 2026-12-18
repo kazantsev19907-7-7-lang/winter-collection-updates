@@ -122,8 +122,8 @@
       "release": "v1.1.16-quest-and-language"
     },
     "mods/winterstarterguide-1.0.0.jar": {
-      "sha256": "f585e57b992e1459b173221deef933e0e749e7cf63dd801b54c546d59ae603b3",
-      "size": 142820,
+      "sha256": "28a41b9c159a18214a42cb9a899bcb133963f1cc83c766423fffe36a3645053b",
+      "size": 142313,
       "release": "v1.1.7-etched-pose"
     },
     "config/ftbquests/quests/chapter_groups.snbt": {
@@ -240,6 +240,21 @@
       "sha256": "3a4a4559465c2c2511b8f19cb7e66dfaeeabebf95dfb1ad3ddbd937f830fceb6",
       "size": 3916002,
       "release": "v1.1.14-snow-slab-hotfix"
+    },
+    "mods/backpacked-neoforge-1.21.1-3.0.5.jar": {
+      "sha256": "762312c2ccb54484534cb7caf1e0a8c85804c60e91bb523d8b642b6a41624f11",
+      "size": 1268807,
+      "release": "v1.1.7-etched-pose"
+    },
+    "mods/framework-neoforge-1.21.1-0.13.11.jar": {
+      "sha256": "429ea90a162d7c25c1463ee60979e4d7b1ddb525d9384a3a2a2f45d70bda03f5",
+      "size": 387334,
+      "release": "v1.1.7-etched-pose"
+    },
+    "defaultconfigs/backpacked.backpack.toml": {
+      "sha256": "b2bd7c2346cd4ad1f4b9d16de274772a9c1ea0a01975de58ffb1114c295366b8",
+      "size": 112,
+      "release": "v1.1.7-etched-pose"
     }
   },
   "emotes_pack": {
