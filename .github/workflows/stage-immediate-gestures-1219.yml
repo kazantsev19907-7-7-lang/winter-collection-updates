@@ -1,0 +1,60 @@
+name: Stage Winter immediate gestures
+on:
+  push:
+    branches: [release/immediate-gestures-1219]
+    paths: [.github/workflows/stage-immediate-gestures-1219.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.1.20-immediate-gestures
+    steps:
+      - name: Assemble verified animation-compatible client patch
+        run: |
+          set -euo pipefail
+          mkdir baseline dist readback
+          gh release download v1.1.18-server-entry --repo "$GITHUB_REPOSITORY" --pattern '583e12836fe02169a7dd0fbfb18849686c43b76e2fe7f2f6acb3e49580b20ca8.bin' --dir baseline
+          echo '583e12836fe02169a7dd0fbfb18849686c43b76e2fe7f2f6acb3e49580b20ca8  baseline/583e12836fe02169a7dd0fbfb18849686c43b76e2fe7f2f6acb3e49580b20ca8.bin' | sha256sum -c
+          python3 - <<'PY'
+          import base64, copy, hashlib, io, json, pathlib, zipfile
+          p=pathlib.Path
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          manifest='winterportraits.startup.mixins.json'
+          cl='WinterImmediateGestureMixin'
+          name='winterportraits/mixin/'+cl+'.class'
+          b=base64.b64decode('yv66vgAAAEEALwcAAgEAMXdpbnRlcnBvcnRyYWl0cy9taXhpbi9XaW50ZXJJbW1lZGlhdGVHZXN0dXJlTWl4aW4HAAQBABBqYXZhL2xhbmcvT2JqZWN0AQAGPGluaXQ+AQADKClWAQAEQ29kZQoAAwAJDAAFAAYBAA9MaW5lTnVtYmVyVGFibGUBAB53aW50ZXJwb3J0cmFpdHMkYWN0SW1tZWRpYXRlbHkBAEooTG9yZy9zcG9uZ2Vwb3dlcmVkL2FzbS9taXhpbi9pbmplY3Rpb24vY2FsbGJhY2svQ2FsbGJhY2tJbmZvUmV0dXJuYWJsZTspVgEACVNpZ25hdHVyZQEAXyhMb3JnL3Nwb25nZXBvd2VyZWQvYXNtL21peGluL2luamVjdGlvbi9jYWxsYmFjay9DYWxsYmFja0luZm9SZXR1cm5hYmxlPExqYXZhL2xhbmcvQm9vbGVhbjs+OylWAQAZUnVudGltZVZpc2libGVBbm5vdGF0aW9ucwEALkxvcmcvc3BvbmdlcG93ZXJlZC9hc20vbWl4aW4vaW5qZWN0aW9uL0luamVjdDsBAAZtZXRob2QBAAxhY3RzQWZ0ZXIoKVoBAAJhdAEAKkxvcmcvc3BvbmdlcG93ZXJlZC9hc20vbWl4aW4vaW5qZWN0aW9uL0F0OwEABXZhbHVlAQAESEVBRAEAC2NhbmNlbGxhYmxlAwAAAAEBAAdyZXF1aXJlAwAAAAABAAVyZW1hcAoAHQAfBwAeAQARamF2YS9sYW5nL0Jvb2xlYW4MACAAIQEAB3ZhbHVlT2YBABYoWilMamF2YS9sYW5nL0Jvb2xlYW47CgAjACUHACQBAEVvcmcvc3BvbmdlcG93ZXJlZC9hc20vbWl4aW4vaW5qZWN0aW9uL2NhbGxiYWNrL0NhbGxiYWNrSW5mb1JldHVybmFibGUMACYAJwEADnNldFJldHVyblZhbHVlAQAVKExqYXZhL2xhbmcvT2JqZWN0OylWAQAKU291cmNlRmlsZQEAIFdpbnRlckltbWVkaWF0ZUdlc3R1cmVNaXhpbi5qYXZhAQAbUnVudGltZUludmlzaWJsZUFubm90YXRpb25zAQAkTG9yZy9zcG9uZ2Vwb3dlcmVkL2FzbS9taXhpbi9Qc2V1ZG87AQAjTG9yZy9zcG9uZ2Vwb3dlcmVkL2FzbS9taXhpbi9NaXhpbjsBAAd0YXJnZXRzAQAhc3RybS50b3VjaG5tb3Rpb24uZ2VzdHVyZS5HZXN0dXJlBCEAAQADAAAAAAACAAEABQAGAAEABwAAAB0AAQABAAAABSq3AAixAAAAAQAKAAAABgABAAAACwAKAAsADAADAA0AAAACAA4ADwAAACwAAQAQAAUAEVsAAXMAEgATWwABQAAUAAEAFXMAFgAXWgAYABlJABoAG1oAGgAHAAAAJQACAAEAAAAJKgO4ABy2ACKxAAAAAQAKAAAACgACAAAADgAIAA8AAgAoAAAAAgApACoAAAAXAAIAKwAAACwAAgAtWwABcwAuABtaABo=',validate=True)
+          assert sha(b)=='222e49601141a279d2f94b55897efcbc467954d08e8e06f93857f52fc62d3caa'
+          o=io.BytesIO()
+          with zipfile.ZipFile(p('baseline/583e12836fe02169a7dd0fbfb18849686c43b76e2fe7f2f6acb3e49580b20ca8.bin')) as base:
+              meta=json.loads(base.read(manifest))
+              old=copy.deepcopy(meta)
+              assert name not in base.namelist() and cl not in meta['client']
+              assert 'WinterDirectServerMixin' in meta['client']
+              meta['client'].append(cl)
+              with zipfile.ZipFile(o,'w') as new:
+                  for zi in base.infolist():
+                      new.writestr(copy.copy(zi), (json.dumps(meta,indent=2)+'\n').encode() if zi.filename==manifest else base.read(zi))
+                  zi=zipfile.ZipInfo(name,date_time=(2026,12,19,0,0,0)); zi.compress_type=zipfile.ZIP_DEFLATED
+                  new.writestr(zi,b)
+              with zipfile.ZipFile(o) as new:
+                  assert new.testzip() is None
+                  assert set(new.namelist()) == set(base.namelist())|{name}
+                  assert [n for n in base.namelist() if base.read(n)!=new.read(n)] == [manifest]
+                  readback=json.loads(new.read(manifest))
+                  assert readback['client'].pop()==cl and readback==old and new.read(name)==b
+          b=o.getvalue(); digest=sha(b); (p('dist')/(digest+'.bin')).write_bytes(b)
+          (p('dist')/'immediate-gestures-assets.json').write_text(json.dumps({'mods/winterportraits-1.0.jar':{'sha256':digest,'size':len(b),'release':'v1.1.20-immediate-gestures'}},sort_keys=True)+'\n')
+          print('VERIFIED ASSET',digest,len(b))
+          PY
+      - name: Publish isolated prerelease and validate readback
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'v1.1.20 — Immediate planting and feeding' --notes 'Restores immediate game interactions without removing Touch’n Motion animations. No server update is required.'
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir readback
+          for asset in readback/*.bin; do
+            echo "$(basename "$asset" .bin)  $asset" | sha256sum -c
+          done
+          cat dist/immediate-gestures-assets.json
