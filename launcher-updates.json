@@ -2,9 +2,9 @@
   "schema": 1,
   "files": {
     "resourcepacks/Winter-GUI.zip": {
-      "sha256": "a83c0b1fec5c8947241edeb28681b492c828900a8bdc5d55babe899627a9af17",
-      "size": 11137899,
-      "release": "v1.1.16-quest-and-language"
+      "release": "v1.1.19-shared-translations",
+      "sha256": "695b9ebcb9860faa0294aa52d29f3db9c42e2f2adcee07f9c405b47c23e36ec7",
+      "size": 11155699
     },
     "mods/wintercinema-1.1.2.jar": {
       "sha256": "76abb473f809691edfa32d90333bca8f341245ddbf870ec60a2ca1c80a6e9276",
