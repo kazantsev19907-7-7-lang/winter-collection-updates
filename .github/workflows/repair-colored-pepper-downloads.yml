@@ -1,0 +1,27 @@
+name: Repair colored pepper download aliases
+on:
+  push:
+    branches: [release/colored-peppers-1220]
+    paths: [.github/workflows/repair-colored-pepper-downloads.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.1.23-colored-peppers
+    steps:
+      - run: |
+          set -euo pipefail
+          mkdir source aliases verify
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'Winter-Food-Unified.zip' --pattern 'wintercolorpepper-1.0.0-neoforge.jar' --dir source
+          printf '%s\n' '1e09e5bc19bb276a5e8d2385cf85b8f629a8514557976933f28c99d6b4cf02c5  source/Winter-Food-Unified.zip' '59d39c76d5285a6993371f20b9ccd7d300ac0abf29d40abc593675513b3527ae  source/wintercolorpepper-1.0.0-neoforge.jar' | sha256sum --check
+          cp source/Winter-Food-Unified.zip aliases/1e09e5bc19bb276a5e8d2385cf85b8f629a8514557976933f28c99d6b4cf02c5.bin
+          cp source/wintercolorpepper-1.0.0-neoforge.jar aliases/59d39c76d5285a6993371f20b9ccd7d300ac0abf29d40abc593675513b3527ae.bin
+          gh release upload "$TAG" aliases/* --repo "$GITHUB_REPOSITORY"
+          for p in aliases/*.bin; do
+            n="$(basename "$p")"
+            curl --fail --retry 5 --retry-all-errors --location --silent --show-error "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$n" --output "verify/$n"
+            cmp "$p" "verify/$n"
+          done
