@@ -39,7 +39,7 @@ jobs:
               count=0
               for n in extra.namelist():
                   if n=="pack.mcmeta": continue
-                  assert re.fullmatch(r'assets/[a-z0-9_]+/lang/ru_ru\.json',n)
+                  assert re.fullmatch(r'assets/[-a-z0-9_.]+/lang/ru_ru\.json',n)
                   new=decode(extra.read(n))
                   assert all(isinstance(v,str) and re.search(r'[А-Яа-яЁё]',v) for v in new.values())
                   old=decode(base.read(n)) if n in base.namelist() else {}
