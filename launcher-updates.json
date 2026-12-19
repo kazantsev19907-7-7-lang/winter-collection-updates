@@ -280,6 +280,16 @@
       "sha256": "5b063c97d8a600568454837d1a6c1e725020bc9aec598cbb068f627fc88ac3a9",
       "size": 3388,
       "release": "v1.1.22-horse-terrain"
+    },
+    "moonlight-global-datapacks/Winter-Food-Unified.zip": {
+      "sha256": "1e09e5bc19bb276a5e8d2385cf85b8f629a8514557976933f28c99d6b4cf02c5",
+      "size": 133500,
+      "release": "v1.1.23-colored-peppers"
+    },
+    "mods/wintercolorpepper-1.0.0-neoforge.jar": {
+      "sha256": "59d39c76d5285a6993371f20b9ccd7d300ac0abf29d40abc593675513b3527ae",
+      "size": 4844,
+      "release": "v1.1.23-colored-peppers"
     }
   },
   "emotes_pack": {
