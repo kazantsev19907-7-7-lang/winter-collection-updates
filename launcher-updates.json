@@ -12,9 +12,9 @@
       "release": "pack-v1"
     },
     "mods/winterportraits-1.0.jar": {
-      "sha256": "583e12836fe02169a7dd0fbfb18849686c43b76e2fe7f2f6acb3e49580b20ca8",
-      "size": 12101760,
-      "release": "v1.1.18-server-entry"
+      "release": "v1.1.20-immediate-gestures",
+      "sha256": "cbd799ce76c915290b93f36137b44492c25c6ae288c26637b0397fb0cd2bc4f3",
+      "size": 12102538
     },
     "mods/winterwearsync-1.0.1-neoforge.jar": {
       "sha256": "9412b03743eed1e2e8919146efd71079e191198af968d86af26f74de5d401825",
