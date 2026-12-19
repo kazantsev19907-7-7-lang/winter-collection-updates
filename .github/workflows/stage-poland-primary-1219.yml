@@ -1,0 +1,88 @@
+name: Stage Poland-first server entry
+on:
+  push:
+    branches: [release/poland-primary-1219]
+    paths: [.github/workflows/stage-poland-primary-1219.yml]
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.1.21-poland-primary
+    steps:
+      - name: Patch the existing launcher client artifact
+        run: |
+          set -euo pipefail
+          mkdir baseline dist readback
+          gh release download v1.1.20-immediate-gestures --repo "$GITHUB_REPOSITORY" --pattern 'cbd799ce76c915290b93f36137b44492c25c6ae288c26637b0397fb0cd2bc4f3.bin' --dir baseline
+          cat > patch.py <<'PY'
+          import copy, hashlib, io, pathlib, sys, zipfile
+          base=pathlib.Path(sys.argv[1])
+          out=pathlib.Path(sys.argv[2])
+          sha=lambda b:hashlib.sha256(b).hexdigest()
+          expected='cbd799ce76c915290b93f36137b44492c25c6ae288c26637b0397fb0cd2bc4f3'
+          assert sha(base.read_bytes())==expected
+          old=b'wintercollection.millida.host'
+          pol=b'wintercollection.pl.millida.host'
+          route='winterportraits/WinterServerRoute.class'
+          menu='winterportraits/mixin/WinterDirectServerMixin.class'
+          changes={
+           route: ('1ce2e6ba136ebda1fdcb2c091c11d8abefeeb1ee40bdd60efb78bcf7ec5e6b25',{old:pol,pol:old}),
+           menu: ('f60b98b086c5b9f1de01180b3afc1e1de4cbfec6754f401fd35610dd6394fbee',{b'\1 / '+pol:pol+b' / \1'}),
+          }
+          def edit_utf8_constants(b,replacements):
+           assert b[:4]==b'\xca\xfe\xba\xbe'
+           c=int.from_bytes(b[8:10],'big');i=1;q=10;result=bytearray(b[:10]);hits=[]
+           widths={3:4,4:4,5:8,6:8,7:2,8:2,9:4,10:4,11:4,12:4,15:3,16:2,17:4,18:4,19:2,20:2}
+           while i<c:
+            tag=b[q];q+=1;result.append(tag)
+            if tag==1:
+             n=int.from_bytes(b[q:q+2],'big');q+=2
+             s=b[q:q+n];q+=n
+             if s in replacements:
+              hits.append(s);s=replacements[s]
+             result.extend(len(s).to_bytes(2,'big'));result.extend(s)
+            else:
+             n=widths[tag];result.extend(b[q:q+n]);q+=n
+            i+=2 if tag in (5,6) else 1
+           assert sorted(hits)==sorted(replacements)
+           result.extend(b[q:])
+           return bytes(result)
+          with zipfile.ZipFile(base) as z:
+           new={}
+           for name,(h,replacements) in changes.items():
+            b=z.read(name)
+            assert sha(b)==h
+            new[name]=edit_utf8_constants(b,replacements)
+           # Keep the canonical world/Atlas identity (the former address) in the menu's ServerData.
+           assert old in new[menu] and pol+b' / \1' in new[menu]
+           staged=io.BytesIO()
+           with zipfile.ZipFile(staged,'w') as w:
+            for zi in z.infolist():w.writestr(copy.copy(zi),new.get(zi.filename,z.read(zi)))
+           with zipfile.ZipFile(staged) as w:
+            assert w.testzip() is None and w.namelist()==z.namelist()
+            assert {n for n in z.namelist() if z.read(n)!=w.read(n)}==set(changes)
+            assert w.read('winterportraits/mixin/WinterImmediateGestureMixin.class')==z.read('winterportraits/mixin/WinterImmediateGestureMixin.class')
+            for n in changes:
+             print('CLASS',n,sha(w.read(n)))
+             if len(sys.argv)>3:
+              p=pathlib.Path(sys.argv[3])/n;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(w.read(n))
+          b=staged.getvalue();out.write_bytes(b);print('VERIFIED ASSET',sha(b),len(b))
+          PY
+          python3 patch.py baseline/cbd799ce76c915290b93f36137b44492c25c6ae288c26637b0397fb0cd2bc4f3.bin candidate.jar
+          digest="$(sha256sum candidate.jar | cut -d' ' -f1)"
+          bytes="$(wc -c < candidate.jar)"
+          mv candidate.jar "dist/$digest.bin"
+          printf '{"sha256":"%s","size":%s,"release":"%s"}\n' "$digest" "$bytes" "$TAG" > dist/poland-primary-asset.json
+          cat dist/poland-primary-asset.json
+      - name: Publish and read back the client artifact
+        run: |
+          set -euo pipefail
+          gh release create "$TAG" dist/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title 'v1.1.21 — Poland-first server entry' --notes 'Title-screen server button prefers the Poland endpoint; the previous endpoint remains as a fallback. The canonical world identity and previous patches are unchanged.'
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern '*.bin' --dir readback
+          for asset in readback/*.bin; do
+            echo "$(basename "$asset" .bin)  $asset" | sha256sum -c
+          done
+          cat dist/poland-primary-asset.json
