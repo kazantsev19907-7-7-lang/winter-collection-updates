@@ -270,6 +270,16 @@
       "sha256": "00ad6c890ef50ec1a83a7ff9dc9406c308894d2a73864470af481322ef3e0bf1",
       "size": 2554,
       "release": "v1.1.17-client-interactions"
+    },
+    "mods/winterhorsesnowpace-1.0.0.jar": {
+      "sha256": "cc4194cbb172d51a426672428c6e7d9cb98142c0175b2f4fb54d4344d6c02d15",
+      "size": 1964,
+      "release": "v1.1.22-horse-terrain"
+    },
+    "mods/winterhorsedown-1.0.0.jar": {
+      "sha256": "5b063c97d8a600568454837d1a6c1e725020bc9aec598cbb068f627fc88ac3a9",
+      "size": 3388,
+      "release": "v1.1.22-horse-terrain"
     }
   },
   "emotes_pack": {
